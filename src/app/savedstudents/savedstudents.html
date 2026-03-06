@@ -1,0 +1,46 @@
+<div class="container">
+  <h2>Saved Students</h2>
+
+  <button routerLink="/">Add New Student</button>
+
+  <br><br>
+
+  <div *ngIf="students.length === 0">
+    No students found.
+  </div>
+
+  <table *ngIf="students.length > 0" border="1" cellpadding="10">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>College</th>
+        <th>Roll</th>
+        <th>Qualification</th>
+        <th>Course</th>
+        <th>Year</th>
+        <th>Certificate</th>
+        <th>Hall Ticket</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let s of students">
+        <td>{{ s.id }}</td>
+        <td>{{ s.name }}</td>
+        <td>{{ s.college }}</td>
+        <td>{{ s.roll }}</td>
+        <td>{{ s.qualification }}</td>
+        <td>{{ s.course }}</td>
+        <td>{{ s.year }}</td>
+        <td>{{ s.certificate }}</td>
+        <td>{{ s.hallTicketNo }}</td>
+        <td>
+          <button (click)="edit(s.id)">Edit</button>
+          <button (click)="delete(s.id)">Delete</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

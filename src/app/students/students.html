@@ -1,0 +1,71 @@
+<div class="corporate-container">
+
+  <div class="corporate-header">
+    STUDENT REGISTRATION PORTAL
+  </div>
+
+  <div class="corporate-card">
+
+    <form (ngSubmit)="save()">
+
+      <div class="form-group">
+        <label>Name</label>
+        <input type="text" [(ngModel)]="student.name" name="name" required>
+      </div>
+
+      <div class="form-group">
+        <label>College</label>
+        <input type="text" [(ngModel)]="student.college" name="college" required>
+      </div>
+
+      <div class="form-group">
+        <label>Roll Number</label>
+        <input type="number" [(ngModel)]="student.roll" name="roll" required>
+      </div>
+
+      <div class="form-group">
+        <label>Qualification</label>
+        <input type="text" [(ngModel)]="student.qualification" name="qualification" required>
+      </div>
+
+      <div class="form-group">
+        <label>Course</label>
+        <input type="text" [(ngModel)]="student.course" name="course" required>
+      </div>
+
+      <div class="form-group">
+        <label>Year</label>
+        <input type="number" [(ngModel)]="student.year" name="year" required>
+      </div>
+
+      <div class="form-group">
+        <label>Certificate</label>
+        <input type="text" [(ngModel)]="student.certificate" name="certificate" required>
+      </div>
+
+      <div class="form-group">
+        <label>Hall Ticket No</label>
+        <input type="number" [(ngModel)]="student.hallTicketNo" name="hallTicketNo" required>
+      </div>
+
+      <div class="button-section">
+
+        <button type="submit" class="btn-primary">
+          {{ isEdit ? 'UPDATE RECORD' : 'SUBMIT RECORD' }}
+        </button>
+
+        <button type="button" class="btn-secondary" (click)="resetForm()">
+          RESET
+        </button>
+
+        <button type="button" class="btn-gold" routerLink="/savedstudents">
+          VIEW SAVED STUDENTS
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
